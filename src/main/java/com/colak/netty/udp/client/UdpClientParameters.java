@@ -10,7 +10,6 @@ import lombok.experimental.Accessors;
 @Setter
 @Accessors(chain = true)
 public class UdpClientParameters {
-
     private final String channelId;
 
     /// inboundHandler is optional for a UDP client that do not read any data
