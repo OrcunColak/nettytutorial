@@ -38,10 +38,10 @@ public class NettyManager {
 
         if (builder.isMonitorLoops()) {
             if (bossGroup != null) {
-                EventLoopMonitor.create(bossGroup);
+                EventLoopMonitor.monitor(bossGroup);
             }
             if (workerGroup != null) {
-                EventLoopMonitor.create(workerGroup);
+                EventLoopMonitor.monitor(workerGroup);
             }
         }
         this.tcpManager = new TcpManager(bossGroup, workerGroup);

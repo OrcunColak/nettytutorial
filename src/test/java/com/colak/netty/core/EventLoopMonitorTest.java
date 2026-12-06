@@ -48,7 +48,7 @@ class EventLoopMonitorTest {
     @Test
     void shouldLogWarningWhenEventLoopIsBlocked() {
         // Given
-        EventLoopMonitor.create(group);
+        EventLoopMonitor.monitor(group);
 
         // When : Block the only available thread for 5 seconds
         // Threshold is 2s, so this should comfortably trigger a warning
@@ -71,7 +71,7 @@ class EventLoopMonitorTest {
     @Test
     void shouldNotLogWarningWhenEventLoopIsHealthy() {
         // Given
-        EventLoopMonitor.create(group);
+        EventLoopMonitor.monitor(group);
 
         // When : Wait for a few heartbeats without blocking
         group.submit(() -> {

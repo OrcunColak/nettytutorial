@@ -20,9 +20,13 @@ public class EventLoopMonitor {
     private EventLoopMonitor() {
     }
 
-    public static void create(EventLoopGroup group) {
+    public static void monitor(EventLoopGroup group) {
         for (EventExecutor executor : group) {
-            executor.scheduleAtFixedRate(new HeartBeatTask(), PERIOD_MS, PERIOD_MS, TimeUnit.MILLISECONDS);
+            var future = executor.scheduleAtFixedRate(new HeartBeatTask(), PERIOD_MS, PERIOD_MS, TimeUnit.MILLISECONDS);
+            if (!future.isSuccess()) {
+                Throwable cause = future.cause();
+                log.error("EventLoopMonitor task failed critically", cause);
+            }
         }
     }
 
@@ -31,12 +35,16 @@ public class EventLoopMonitor {
 
         @Override
         public void run() {
-            long now = System.nanoTime();
-            long expected = expectedTime;
-            expectedTime += PERIOD_NANOS;
-            if (now >= expected + THRESHOLD_NANOS) {
-                long delayMs = TimeUnit.NANOSECONDS.toMillis(now - expectedTime);
-                log.warn("Netty EventLoop delayed by {} ms. Thread: {}", delayMs, Thread.currentThread().getName());
+            try {
+                long now = System.nanoTime();
+                long expected = expectedTime;
+                expectedTime += PERIOD_NANOS;
+                if (now >= expected + THRESHOLD_NANOS) {
+                    long delayMs = TimeUnit.NANOSECONDS.toMillis(now - expectedTime);
+                    log.warn("Netty EventLoop delayed by {} ms. Thread: {}", delayMs, Thread.currentThread().getName());
+                }
+            } catch (Throwable t) {
+                log.error("Unexpected error in EventLoopMonitor heartbeat", t);
             }
         }
     }
