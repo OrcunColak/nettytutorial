@@ -5,6 +5,8 @@ public class NettyManagerBuilder {
     private int workerThreads = 1;
     private int offloadSchedulerThreads = 0;
     private String threadNamePrefix = "netty";
+    /// If true, monitors Netty EventLoops for blockage (starvation) and logs warnings is tasks are delayed.
+    private boolean monitorLoops = true;
 
     NettyManagerBuilder() {
     }
@@ -39,6 +41,11 @@ public class NettyManagerBuilder {
         return bossThreads(0);
     }
 
+    public NettyManagerBuilder disableMonitoring() {
+        this.monitorLoops = false;
+        return this;
+    }
+
     public NettyManager build() {
         if (bossThreads < 0) {
             throw new IllegalStateException("bossThreads must be non-negative");
@@ -52,7 +59,7 @@ public class NettyManagerBuilder {
         return new NettyManager(this);
     }
 
-    // Package private getters for NettyManager constructor
+    /// Package private getters for NettyManager constructor
     int getBossThreads() {
         return bossThreads;
     }
@@ -71,5 +78,9 @@ public class NettyManagerBuilder {
 
     String getThreadNamePrefix() {
         return threadNamePrefix;
+    }
+
+    boolean isMonitorLoops() {
+        return monitorLoops;
     }
 }

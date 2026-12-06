@@ -35,7 +35,16 @@ public class NettyManager {
         this.hasTcpSupport = this.bossGroup != null;
 
         this.workerGroup = createEventLoopGroup(builder.getWorkerThreads(), builder.getThreadNamePrefix() + "-worker");
-        this.tcpManager = new TcpManager(bossGroup,workerGroup);
+
+        if (builder.isMonitorLoops()) {
+            if (bossGroup != null) {
+                EventLoopMonitor.create(bossGroup);
+            }
+            if (workerGroup != null) {
+                EventLoopMonitor.create(workerGroup);
+            }
+        }
+        this.tcpManager = new TcpManager(bossGroup, workerGroup);
         this.nettyScheduler = new NettyGlobalScheduler(workerGroup);
         this.udpManager = new UdpManager(workerGroup);
         if (builder.hasOffloadSchedulerThreads()) {
