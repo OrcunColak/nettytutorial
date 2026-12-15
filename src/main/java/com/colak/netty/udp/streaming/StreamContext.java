@@ -7,6 +7,11 @@ import io.netty.util.concurrent.ScheduledFuture;
 import java.time.Duration;
 import java.util.concurrent.TimeUnit;
 
+/// Manages the lifecycle and timeout of a logical UDP streaming session.
+///
+/// Note : We use a manual scheduled task on the EventLoop instead of Netty's 'IdleStateHandler'
+/// This is because 'IdleStateHandler' is appropriate for TCP, where it tracks physical channel inactivity, but here
+/// we are only tracking inactivity while only in stream mode.
 public final class StreamContext<T> {
     private final StreamHandler<T> handler;
     private final RpcResponseInboundHandler responseHandler;
