@@ -13,7 +13,7 @@ import java.util.concurrent.TimeUnit;
 /// This is because 'IdleStateHandler' is appropriate for TCP, where it tracks physical channel inactivity, but here
 /// we are only tracking inactivity while only in stream mode.
 public final class StreamContext<T> {
-    private final StreamHandler<T> handler;
+    private final StreamingResponseHandler<T> handler;
     private final RpcResponseInboundHandler responseHandler;
     private final EventLoop eventLoop;
     private final Duration timeout;
@@ -23,7 +23,7 @@ public final class StreamContext<T> {
     private boolean closed;
     private boolean timedOut;
 
-    public StreamContext(StreamHandler<T> handler,
+    public StreamContext(StreamingResponseHandler<T> handler,
                          RpcResponseInboundHandler responseHandler,
                          EventLoop eventLoop,
                          Duration timeout) {

@@ -6,7 +6,7 @@ import com.colak.netty.udp.rpc.RpcCallParameters;
 import com.colak.netty.udp.rpc.UdpRpcClient;
 import com.colak.netty.udp.rpc.exception.RpcException;
 import com.colak.netty.udp.rpc.response.CorrelationStrategy;
-import com.colak.netty.udp.streaming.StreamHandler;
+import com.colak.netty.udp.streaming.StreamingResponseHandler;
 import com.colak.netty.udp.streaming.StreamingUdpRpcClient;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
@@ -96,7 +96,7 @@ class StreamingUdpRpcClientTest {
                 .correlationStrategy(new MyCorrelationStrategy())
                 .build();
 
-        StreamHandler<String> handler = new StreamHandler<>(String.class) {
+        StreamingResponseHandler<String> handler = new StreamingResponseHandler<>(String.class) {
             @Override
             protected boolean onHandleMessage(String message) {
                 return false;

@@ -19,7 +19,7 @@ public class StreamingUdpRpcClient {
     public <T> T startStream(Object startRequest,
                              RpcCallParameters params,
                              Duration streamInactivity,
-                             StreamHandler<T> handler,
+                             StreamingResponseHandler<T> handler,
                              Class<T> expectedType)
             throws RpcException, InterruptedException {
 

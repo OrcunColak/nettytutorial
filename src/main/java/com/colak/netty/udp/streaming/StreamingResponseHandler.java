@@ -1,10 +1,10 @@
 package com.colak.netty.udp.streaming;
 
-public abstract class StreamHandler<T> {
+public abstract class StreamingResponseHandler<T> {
     private final Class<T> messageType;
     private Runnable closeRequest;
 
-    protected StreamHandler(Class<T> messageType) {
+    protected StreamingResponseHandler(Class<T> messageType) {
         this.messageType = messageType;
     }
 

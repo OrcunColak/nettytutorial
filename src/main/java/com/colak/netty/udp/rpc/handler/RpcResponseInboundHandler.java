@@ -17,6 +17,8 @@ public class RpcResponseInboundHandler extends SimpleChannelInboundHandler<Objec
     private final ResponseFutureRegistry registry;
     private final CorrelationStrategy correlationStrategy;
 
+    /// Used to track the active streaming session. AtomicReference is required because teh context
+    /// may be set by the application thread and cleared by the Netty EventLoop thread.
     private final AtomicReference<StreamContext<?>> streamContextRef = new AtomicReference<>();
 
     protected RpcPeerException toPeerException(Object response) {
