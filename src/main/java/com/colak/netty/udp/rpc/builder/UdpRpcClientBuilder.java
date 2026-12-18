@@ -7,6 +7,7 @@ import com.colak.netty.udp.rpc.handler.RpcResponseInboundHandler;
 import com.colak.netty.udp.rpc.managed.Managed;
 import com.colak.netty.udp.rpc.response.CorrelationResponseRegistry;
 import com.colak.netty.udp.rpc.response.CorrelationStrategy;
+import com.colak.netty.udp.rpc.response.DefaultCorrelationStrategy;
 import io.netty.channel.ChannelInboundHandler;
 import io.netty.channel.ChannelOutboundHandler;
 import lombok.Getter;
@@ -26,9 +27,9 @@ public class UdpRpcClientBuilder {
     private final List<ChannelInboundHandler> inboundDecoders = new ArrayList<>();
     private final List<ChannelInboundHandler> inboundHandlers = new ArrayList<>();
     private final List<ChannelOutboundHandler> outboundEncoders = new ArrayList<>();
-    /// responseHandler will be created dynamically after CorrelationStrategy is set
     private final CorrelationResponseRegistry registry = new CorrelationResponseRegistry();
-    private CorrelationStrategy correlationStrategy;
+    private CorrelationStrategy correlationStrategy = new DefaultCorrelationStrategy();
+    /// responseHandler will be created dynamically
     private RpcResponseInboundHandler rpcResponseHandler;
     private RetryInterceptor retryInterceptor = RetryInterceptor.NOOP;
     private int maxAttempts = 3;
@@ -84,6 +85,7 @@ public class UdpRpcClientBuilder {
     }
 
     public UdpRpcClientBuilder correlationStrategy(CorrelationStrategy correlationStrategy) {
+        Objects.requireNonNull(correlationStrategy, "correlationStrategy must be provided");
         this.correlationStrategy = correlationStrategy;
         return this;
     }
@@ -128,6 +130,5 @@ public class UdpRpcClientBuilder {
         if (inboundDecoders.isEmpty()) {
             throw new IllegalArgumentException("inboundDecoders must be provided");
         }
-        Objects.requireNonNull(correlationStrategy, "correlationStrategy must be provided");
     }
 }
