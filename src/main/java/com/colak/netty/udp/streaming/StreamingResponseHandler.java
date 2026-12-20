@@ -20,20 +20,20 @@ public abstract class StreamingResponseHandler<T> {
         }
     }
 
-    @SuppressWarnings("unchecked")
-    final boolean internalHandleMessage(Object message) {
-        if (!messageType.isInstance(message)) {
-            throw new IllegalArgumentException("Invalid message type: " + message.getClass().getName());
-        }
-
-        return onHandleMessage((T) message);
+    final StreamHandlingResult internalHandleMessage(Object message) {
+        T t = cast(message);
+        return onHandleMessage(t);
     }
 
-    protected abstract boolean onHandleMessage(T message);
+    protected abstract StreamHandlingResult onHandleMessage(T message);
 
     protected void onStreamClosed() {
     }
 
     protected void onStreamTimeout() {
+    }
+
+    protected T cast(Object response) {
+        return messageType.cast(response);
     }
 }

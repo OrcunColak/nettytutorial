@@ -41,9 +41,10 @@ public final class StreamContext<T> {
         scheduleTimeout();
     }
 
-    public boolean onMessage(Object msg) {
+    public StreamHandlingResult onMessage(Object msg) {
         if (closed || timedOut) {
-            return false;
+            // Send to inbound handler
+            return StreamHandlingResult.CONTINUE;
         }
 
         rescheduleTimeout();

@@ -5,6 +5,7 @@ import com.colak.netty.udp.rpc.exception.RpcException;
 import com.colak.netty.udp.rpc.exception.RpcPeerException;
 import com.colak.netty.udp.rpc.response.CorrelationStrategy;
 import com.colak.netty.udp.rpc.response.ResponseFutureRegistry;
+import com.colak.netty.udp.streaming.StreamHandlingResult;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.SimpleChannelInboundHandler;
 import io.netty.util.ReferenceCountUtil;
@@ -43,7 +44,7 @@ public class RpcResponseInboundHandler extends SimpleChannelInboundHandler<Objec
     protected void channelRead0(ChannelHandlerContext ctx, Object response) {
         var context = streamContextRef.get();
         if (context != null) {
-            if (context.onMessage(response)) {
+            if (context.onMessage(response) == StreamHandlingResult.CONSUMED) {
                 return;
             }
         }
