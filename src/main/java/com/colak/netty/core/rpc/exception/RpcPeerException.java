@@ -1,4 +1,4 @@
-package com.colak.netty.udp.rpc.exception;
+package com.colak.netty.core.rpc.exception;
 
 /// The remote peer explicitly responded with an error.
 /// Your registry or inbound handler decides what that cause represents.

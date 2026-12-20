@@ -2,29 +2,41 @@ package com.colak.netty.tcp.client;
 
 import io.netty.channel.ChannelInboundHandler;
 import io.netty.channel.ChannelOutboundHandler;
+import lombok.Getter;
 
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+@Getter
 public class TcpClientParametersBuilder {
+    /// Unique identifier for TCP client session
     String channelId;
+    /// Remote server hostname or IP address
     String host;
+    /// Remote server port
     Integer port;
+    /// Pipeline components for decoding raw bytes into messages
     final List<ChannelInboundHandler> inboundDecoders = new ArrayList<>();
+    /// Pipeline components for processing decoded messages
     final List<ChannelInboundHandler> inboundHandlers = new ArrayList<>();
+    /// Pipeline components for encoding messages into raw bytes
     final List<ChannelOutboundHandler> outboundEncoders = new ArrayList<>();
-    int connectTimeoutMs = Math.toIntExact(Duration.ofSeconds(5).toMillis());
+    /// Maximum time to wait for the initial TCP handshake
+    long connectTimeoutMs = Duration.ofSeconds(5).toMillis();
+    /// Whether the client should automatically attempt to reconnect after a disconnect
     boolean autoReconnect = false;
+    /// Initial wait time before the first reconnection attempt
     Duration reconnectInitialBackoff = Duration.ofSeconds(1);
+    /// Amount to increase the wait time between consecutive failed attempts
     Duration reconnectBackoffIncrements = Duration.ofSeconds(1);
+    /// Maximum cap for the reconnection backoff timer
     Duration reconnectMaxBackoff = Duration.ofSeconds(30);
+    /// Maximum number of reconnection attempts before giving up (null for infinite)
     Integer reconnectMaxRetries = null;
+    /// Callback for receiving connection state changes (CONNECTED, DISCONNECTED)
     ConnectionStatusListener statusListener;
-
-    TcpClientParametersBuilder() {
-    }
 
     public TcpClientParametersBuilder channelId(String channelId) {
         this.channelId = channelId;
@@ -71,8 +83,8 @@ public class TcpClientParametersBuilder {
         return this;
     }
 
-    public TcpClientParametersBuilder connectTimeoutMs(long connectTimeoutMs) {
-        this.connectTimeoutMs = connectTimeoutMs;
+    public TcpClientParametersBuilder connectTimeoutMs(Duration connectTimeout) {
+        this.connectTimeoutMs = connectTimeout.toMillis();
         return this;
     }
 

@@ -1,8 +1,8 @@
 package com.colak.netty.udp.rpc.handler;
 
 import com.colak.netty.udp.streaming.StreamContext;
-import com.colak.netty.udp.rpc.exception.RpcException;
-import com.colak.netty.udp.rpc.exception.RpcPeerException;
+import com.colak.netty.core.rpc.exception.RpcException;
+import com.colak.netty.core.rpc.exception.RpcPeerException;
 import com.colak.netty.udp.rpc.response.CorrelationStrategy;
 import com.colak.netty.udp.rpc.response.ResponseFutureRegistry;
 import com.colak.netty.udp.streaming.StreamHandlingResult;

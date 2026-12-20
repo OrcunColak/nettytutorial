@@ -1,6 +1,6 @@
 package com.colak.netty.udprpc;
 
-import com.colak.netty.udp.rpc.exception.RpcPeerException;
+import com.colak.netty.core.rpc.exception.RpcPeerException;
 import com.colak.netty.udp.rpc.handler.RpcResponseInboundHandler;
 import com.colak.netty.udp.rpc.response.CorrelationStrategy;
 import com.colak.netty.udp.rpc.response.ResponseFutureRegistry;

@@ -1,4 +1,4 @@
-package com.colak.netty.udp.rpc.exception;
+package com.colak.netty.core.rpc.exception;
 
 /// Exception thrown when RPC transport layer operations fail such as message serialization/deserialization errors
 public class RpcTransportException extends RpcException {

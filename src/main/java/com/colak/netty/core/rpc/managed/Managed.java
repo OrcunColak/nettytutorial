@@ -1,4 +1,4 @@
-package com.colak.netty.udp.rpc.managed;
+package com.colak.netty.core.rpc.managed;
 
 public final class Managed<T> implements AutoCloseable {
     private final T value;

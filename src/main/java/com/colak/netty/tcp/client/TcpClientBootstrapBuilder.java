@@ -25,7 +25,7 @@ public class TcpClientBootstrapBuilder {
         return new Bootstrap()
                 .group(workerGroup)
                 .channel(NioSocketChannel.class)
-                .option(ChannelOption.CONNECT_TIMEOUT_MILLIS, parameters.getConnectTimeoutMs())
+                .option(ChannelOption.CONNECT_TIMEOUT_MILLIS, (int) parameters.getConnectTimeoutMs())
                 .handler(new ChannelInitializer<>() {
                     @Override
                     protected void initChannel(Channel socketChannel) {

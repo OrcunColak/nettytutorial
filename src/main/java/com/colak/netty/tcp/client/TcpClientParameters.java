@@ -21,7 +21,7 @@ public class TcpClientParameters {
     /// Pipeline components for encoding messages into raw bytes
     private final List<ChannelOutboundHandler> outboundEncoders;
     /// Maximum time to wait for the initial TCP handshake
-    private final int connectTimeoutMs;
+    private final long connectTimeoutMs;
     /// Whether the client should automatically attempt to reconnect after a disconnect
     private final boolean autoReconnect;
     /// Initial wait time before the first reconnection attempt
@@ -37,19 +37,19 @@ public class TcpClientParameters {
 
 
     TcpClientParameters(TcpClientParametersBuilder builder) {
-        this.channelId = builder.channelId;
-        this.host = builder.host;
-        this.port = builder.port;
-        this.inboundDecoders = List.copyOf(builder.inboundDecoders);
-        this.inboundHandlers = List.copyOf(builder.inboundHandlers);
-        this.outboundEncoders = List.copyOf(builder.outboundEncoders);
-        this.connectTimeoutMs = builder.connectTimeoutMs;
-        this.autoReconnect = builder.autoReconnect;
-        this.reconnectInitialBackoffMs = builder.reconnectInitialBackoff.toMillis();
-        this.reconnectBackoffIncrementsMs = builder.reconnectBackoffIncrements.toMillis();
-        this.reconnectMaxBackoffMs = builder.reconnectMaxBackoff.toMillis();
-        this.reconnectMaxRetries = builder.reconnectMaxRetries;
-        this.statusListener = builder.statusListener;
+        this.channelId = builder.getChannelId();
+        this.host = builder.getHost();
+        this.port = builder.getPort();
+        this.inboundDecoders = List.copyOf(builder.getInboundDecoders());
+        this.inboundHandlers = List.copyOf(builder.getInboundHandlers());
+        this.outboundEncoders = List.copyOf(builder.getOutboundEncoders());
+        this.connectTimeoutMs = builder.getConnectTimeoutMs();
+        this.autoReconnect = builder.isAutoReconnect();
+        this.reconnectInitialBackoffMs = builder.getReconnectInitialBackoff().toMillis();
+        this.reconnectBackoffIncrementsMs = builder.getReconnectBackoffIncrements().toMillis();
+        this.reconnectMaxBackoffMs = builder.getReconnectMaxBackoff().toMillis();
+        this.reconnectMaxRetries = builder.getReconnectMaxRetries();
+        this.statusListener = builder.getStatusListener();
     }
 
     public static TcpClientParametersBuilder builder() {

@@ -2,8 +2,8 @@ package com.colak.netty.udp.streaming;
 
 import com.colak.netty.core.ChannelSession;
 import com.colak.netty.udp.rpc.RpcCallParameters;
-import com.colak.netty.udp.rpc.exception.RpcException;
-import com.colak.netty.udp.rpc.exception.RpcTransportException;
+import com.colak.netty.core.rpc.exception.RpcException;
+import com.colak.netty.core.rpc.exception.RpcTransportException;
 import com.colak.netty.udp.rpc.executors.callexecutor.RpcCallExecutor;
 import com.colak.netty.udp.rpc.handler.RpcResponseInboundHandler;
 import lombok.RequiredArgsConstructor;

@@ -1,7 +1,7 @@
 package com.colak.netty.udp.rpc.executors.callexecutor;
 
 import com.colak.netty.udp.rpc.RpcCallParameters;
-import com.colak.netty.udp.rpc.exception.RpcException;
+import com.colak.netty.core.rpc.exception.RpcException;
 
 public interface RpcCallExecutor {
 

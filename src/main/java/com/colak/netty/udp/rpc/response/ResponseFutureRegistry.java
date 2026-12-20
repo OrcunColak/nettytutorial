@@ -1,6 +1,6 @@
 package com.colak.netty.udp.rpc.response;
 
-import com.colak.netty.udp.rpc.exception.RpcException;
+import com.colak.netty.core.rpc.exception.RpcException;
 
 import java.util.concurrent.CompletableFuture;
 

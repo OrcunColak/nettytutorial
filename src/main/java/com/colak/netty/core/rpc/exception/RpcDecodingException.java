@@ -1,4 +1,4 @@
-package com.colak.netty.udp.rpc.exception;
+package com.colak.netty.core.rpc.exception;
 
 import io.netty.channel.socket.DatagramPacket;
 

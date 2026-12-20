@@ -1,4 +1,4 @@
-package com.colak.netty.udp.rpc.exception;
+package com.colak.netty.core.rpc.exception;
 
 public class RpcTimeoutException extends RpcException {
     public RpcTimeoutException(String message) {
