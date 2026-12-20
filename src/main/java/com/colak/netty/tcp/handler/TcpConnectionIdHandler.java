@@ -14,13 +14,13 @@ import java.util.UUID;
 
 @RequiredArgsConstructor
 @Slf4j
-public class TcpConnectionTracker extends ChannelInboundHandlerAdapter {
+public class TcpConnectionIdHandler extends ChannelInboundHandlerAdapter {
     public static AttributeKey<String> CONNECTION_ID_KEY = AttributeKey.valueOf("connectionId");
 
     private final TcpManager tcpManager;
     private final String stableClientId;
 
-    public TcpConnectionTracker(TcpManager tcpManager) {
+    public TcpConnectionIdHandler(TcpManager tcpManager) {
         this(tcpManager, null);
     }
 

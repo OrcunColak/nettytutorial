@@ -1,7 +1,7 @@
 package com.colak.netty.tcp.server;
 
 import com.colak.netty.tcp.TcpManager;
-import com.colak.netty.tcp.handler.TcpConnectionTracker;
+import com.colak.netty.tcp.handler.TcpConnectionIdHandler;
 import com.colak.netty.tcp.handler.TcpExceptionHandler;
 import io.netty.bootstrap.ServerBootstrap;
 import io.netty.channel.Channel;
@@ -33,7 +33,7 @@ public class TcpServerBoostrapBuilder {
                         for (ChannelInboundHandler handler : parameters.getInboundDecoders()) {
                             pipeline.addLast(handler);
                         }
-                        TcpConnectionTracker tcpConnectionTracker = new TcpConnectionTracker(tcpManager,
+                        TcpConnectionIdHandler tcpConnectionTracker = new TcpConnectionIdHandler(tcpManager,
                                 parameters.getChannelId());
                         pipeline.addLast(tcpConnectionTracker);
                         for (ChannelInboundHandler handler : parameters.getInboundHandlers()) {

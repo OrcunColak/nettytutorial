@@ -9,7 +9,7 @@ public class TcpExceptionHandler extends ChannelInboundHandlerAdapter {
 
     @Override
     public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) throws Exception {
-        String connectionId = ctx.channel().attr(TcpConnectionTracker.CONNECTION_ID_KEY).get();
+        String connectionId = ctx.channel().attr(TcpConnectionIdHandler.CONNECTION_ID_KEY).get();
         log.error("Unhandled exception on TCP connection: {}", connectionId, cause);
         ctx.close()
                 .addListener(future -> {
