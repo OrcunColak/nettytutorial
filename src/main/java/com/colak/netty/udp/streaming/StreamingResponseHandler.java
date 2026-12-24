@@ -1,12 +1,7 @@
 package com.colak.netty.udp.streaming;
 
 public abstract class StreamingResponseHandler<T> {
-    private final Class<T> messageType;
     private Runnable closeRequest;
-
-    protected StreamingResponseHandler(Class<T> messageType) {
-        this.messageType = messageType;
-    }
 
     /// This is called when stream is started
     void bindLifecycle(Runnable closeRequest) {
@@ -33,7 +28,8 @@ public abstract class StreamingResponseHandler<T> {
     protected void onStreamTimeout() {
     }
 
+    @SuppressWarnings("unchecked")
     protected T cast(Object response) {
-        return messageType.cast(response);
+        return (T) (response);
     }
 }

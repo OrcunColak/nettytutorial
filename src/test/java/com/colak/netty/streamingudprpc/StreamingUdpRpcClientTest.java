@@ -97,7 +97,7 @@ class StreamingUdpRpcClientTest {
                 .correlationStrategy(new MyCorrelationStrategy())
                 .build();
 
-        StreamingResponseHandler<String> handler = new StreamingResponseHandler<>(String.class) {
+        StreamingResponseHandler<String> handler = new StreamingResponseHandler<>() {
             @Override
             protected StreamHandlingResult onHandleMessage(String message) {
                 return StreamHandlingResult.CONTINUE;

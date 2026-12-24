@@ -1,19 +1,22 @@
 package com.colak.netty.tcp.client;
 
 import io.netty.util.concurrent.ScheduledFuture;
-import lombok.RequiredArgsConstructor;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
 /// Consolidates all per-client lifecycle state.
-/// Does not hold SocketChannel - that is kept in the connections map in TcpManager
-/// so there is only one authoritative source of truth
-@RequiredArgsConstructor
 public class TcpClientState {
     private final String channelId;
     private final TcpClientParameters parameters;
+    private final ConnectionStatusListener statusListener;
     private final AtomicInteger reconnectAttemptCount = new AtomicInteger();
     private volatile ScheduledFuture<?> scheduledReconnect;
+
+    public TcpClientState(String channelId, TcpClientParameters parameters) {
+        this.channelId = channelId;
+        this.parameters = parameters;
+        this.statusListener = parameters.getStatusListener();
+    }
 
     public String getChannelId() {
         return channelId;
@@ -21,6 +24,10 @@ public class TcpClientState {
 
     public TcpClientParameters getParameters() {
         return parameters;
+    }
+
+    public ConnectionStatusListener getStatusListener() {
+        return statusListener;
     }
 
     public int getReconnectAttemptCount() {
