@@ -50,13 +50,26 @@ public class UdpSender implements AutoCloseable {
         }
     }
 
+    public void send(byte[] payload, InetSocketAddress destination) {
+        validateSocket();
+        try {
+            datagramSocket.send(UdpParams.toDatagramPacket(payload, destination));
+        } catch (IOException exception) {
+            logSendError(destination, exception);
+        }
+    }
+
     private void handleSendError(UdpParams params, IOException exception) {
-        log.error("Error sending DatagramPacket to {}:{}",
-                params.getDestinationHost(), params.getDestinationPort(), exception);
+        logSendError(params.getDestinationAddress(), exception);
 
         if (params.isThrowOnIOException()) {
             throw new RuntimeException("Failed to send UDP packet", exception);
         }
+    }
+
+    private static void logSendError(InetSocketAddress destination, IOException exception) {
+        log.error("Error sending DatagramPacket to {}:{}",
+                destination.getHostString(), destination.getPort(), exception);
     }
 
     /// Verifies the socket is still open before attempting an operation.

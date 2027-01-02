@@ -9,19 +9,24 @@ import java.net.InetSocketAddress;
 public class UdpParams {
     private final String destinationHost;
     private final int destinationPort;
+    private final InetSocketAddress destinationAddress;
     private final byte[] data;
     private final boolean throwOnIOException;
 
     private UdpParams(Builder builder) {
         this.destinationHost = builder.destinationHost;
         this.destinationPort = builder.destinationPort;
+        this.destinationAddress = new InetSocketAddress(destinationHost, destinationPort);
         this.data = builder.data;
         this.throwOnIOException = builder.throwOnIOException;
     }
 
     public DatagramPacket toDatagramPacket() {
-        InetSocketAddress address = new InetSocketAddress(destinationHost, destinationPort);
-        return new DatagramPacket(data, data.length, address);
+        return toDatagramPacket(data, destinationAddress);
+    }
+
+    public static DatagramPacket toDatagramPacket(byte[] payload, InetSocketAddress destination) {
+        return new DatagramPacket(payload, payload.length, destination);
     }
 
     public static Builder builder() {
